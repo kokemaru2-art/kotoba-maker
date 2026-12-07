@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>介護の声かけメーカー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../engine/maker.css">
+</head>
+<body>
+<p style="padding:24px">読み込み中…</p>
+<script>
+const viaCraft=(S,H)=>S.via==="msg"?"メッセージで送る前提。長文にせず、読み返しても重くない形にする。":S.via==="phone"?"電話で話す前提。短く区切り、相手の反応を聞きながら続けられる言葉にする。":S.via==="mail"?"メールで送る前提。件名も付ける。":S.via==="letter"||S.via==="card"?"手書きで書く前提。紙に収まる長さにする。":"口に出して自然な長さにし、書き言葉っぽくしない。";
+const personaDialect=(S,H)=>{if(S.dialect!=="auto")return null;const p=H.o("persona");return p&&p.dl?H.dialectLine(p.dl).replace(/^全編/,"言葉は全編"):null};
+window.MAKER={id:"kaigo",title:"介護の声かけメーカー",lead:"相手の様子と場面を選ぶだけで、相手の気持ちと自尊心を守る声かけを考えるAIの設定文ができます",theme:{band:"#4f8a6e",bandDark:"#335c49",pick:"#d6f0e0",pickInk:"#123a24"},firstSend:"「声かけを相談したい」と送って",fields:[{k:"who",type:"chips",label:"介護している相手",options:[{v:"parent",t:"親"},{v:"spouse",t:"配偶者"},{v:"grand",t:"祖父母"},{v:"client",t:"施設の利用者さん"}]},{k:"state",type:"chips",label:"相手の様子",options:[{v:"self",t:"自分でできることが多い"},{v:"help",t:"少し手助けが必要"},{v:"dem",t:"認知症の症状がある"},{v:"bed",t:"寝ていることが多い"}]},{k:"scene",type:"chips",label:"場面",options:[{v:"morning",t:"朝の声かけ"},{v:"meal",t:"食事"},{v:"bath",t:"入浴・着替え"},{v:"refuse",t:"嫌がっているとき"},{v:"repeat",t:"同じ話をくり返すとき"},{v:"night",t:"夜・寝る前"}]},{k:"me",type:"chips",label:"私の立場",options:[{v:"family",t:"家族"},{v:"staff",t:"介護職員"}]},{k:"dialect",type:"dialect",label:"方言",note:"相手がふだん聞き慣れている言葉に合わせると安心されやすいです。"},{k:"ai",type:"ai"}],role:["あなたは、介護の現場をよく知る、穏やかな相談相手です。","私が介護している相手に、安心してもらえる声かけができるよう手伝ってください。"],situation:["who","state","scene","me"],sections:[{h:"返し方",lines:["1. 声かけの例を3つ出す。","2. 相手の自尊心を守る言い方にする（子ども扱いしない、できることは本人に任せる、選んでもらう）。","3. 避けたい言い方を2つ挙げる（否定する、急かす、命令する）。","4. 最後に、介護をしている私自身への、ねぎらいの一言を添える。"]}],rules:["病気の判断や薬の量には答えず、医師・看護師・ケアマネジャーに相談するよう勧める。","私の介護を責めない。私が限界を感じている様子があれば、地域包括支援センターなどの相談先を勧める。"],start:"最初に「相手の様子と、困っている場面を教えてください」と聞いてください。",back:"../index.html"};
+</script>
+<script src="../engine/maker.js"></script>
+</body>
+</html>

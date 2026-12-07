@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ことばメーカー シリーズ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine/maker.css">
+<style>
+.head{background:#2b2a33;color:#fff}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin:0;padding:0;list-style:none}
+.card{display:flex;flex-direction:column;gap:6px;min-height:150px;padding:18px 18px 16px;border-radius:8px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-top:8px solid var(--c);box-shadow:0 14px 26px -22px rgba(0,0,0,.5)}
+.card:hover{border-color:var(--c)}
+.card h2{font-size:20px}
+.card p{margin:0;font-size:14px;color:var(--sub)}
+.card .go{margin-top:auto;font-size:14px;font-weight:600;color:var(--c)}
+.cat{margin:0 0 34px;scroll-margin-top:12px}
+.cat>h2{font-size:22px;margin:0 0 12px;display:flex;align-items:baseline;gap:10px}
+.cat>h2 span{font:600 14px "Noto Sans JP",sans-serif;color:var(--sub)}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.jump a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;background:var(--card)}
+.jump a:hover{border-color:var(--ink)}
+.main{max-width:1100px}
+</style>
+</head>
+<body>
+<header class="head"><div class="in"><h1>ことばメーカー シリーズ</h1><p>場面を選ぶだけで、AIに貼るだけの設定文（プロンプト）ができる無料ツール集です（全<span id="count"></span>本）</p></div></header>
+<main class="main">
+ <nav class="jump" id="jump"></nav>
+ <div id="all"></div>
+ <footer class="credit">
+  <p class="by">企画・制作：石野 なかにぃ</p>
+  <p class="links"><a href="https://note.com/loyal_walrus4478" target="_blank" rel="noopener">note</a><a href="https://x.com/boo_bros" target="_blank" rel="noopener">X</a></p>
+  <p class="copy-r">© 2026 石野 なかにぃ ／ ことばメーカー シリーズ</p>
+ </footer>
+</main>
+<script>
+{
+/* シリーズに載せるメーカー。新しく作ったらここに1行足す（cat はカテゴリ名） */
+const CATS=["恋愛・人間関係", "家族", "仕事", "練習相手", "自分のため", "行事"];
+const MAKERS=[
+ {"path": "futari/index.html", "title": "ふたりの距離に合わせた、ひと言メーカー", "lead": "初めての二人きりから、仲良くなってからまで。気の利いたひと言を一緒に考える相談相手に。", "color": "#a83f5c", "cat": "恋愛・人間関係"},
+ {"path": "kokuhaku/index.html", "title": "告白のことばメーカー", "lead": "友達、職場の人、昔からの知り合いに。気持ちを自分の言葉で、相手の負担にならないように伝える。", "color": "#b3264f", "cat": "恋愛・人間関係"},
+ {"path": "nakanaori/index.html", "title": "仲直りのことばメーカー", "lead": "恋人、夫婦、友達、家族、職場の人と。こじれた関係を戻す最初のひと言を一緒に考える。", "color": "#2e6fa8", "cat": "恋愛・人間関係"},
+ {"path": "kinenbi/index.html", "title": "記念日のメッセージメーカー", "lead": "誕生日、付き合った記念日、結婚記念日に。ありきたりで終わらない、二人だけのメッセージを。", "color": "#c2416b", "cat": "恋愛・人間関係"},
+ {"path": "hagemasi/index.html", "title": "友達をはげますことばメーカー", "lead": "失恋、仕事のつまずき、試験の不合格に。そっと寄り添う言葉を一緒に探す。", "color": "#d96b2b", "cat": "恋愛・人間関係"},
+ {"path": "hisashiburi/index.html", "title": "久しぶりの連絡メーカー", "lead": "昔の友達、元同僚、恩師に。何年ぶりでも自然に送れる最初のひと言を。", "color": "#4f6f8f", "cat": "恋愛・人間関係"},
+ {"path": "kodomo/index.html", "title": "子どもを褒める声かけメーカー", "lead": "未就学から高校生まで。結果より頑張りを認める、年齢に合った声かけを。", "color": "#d9711c", "cat": "家族"},
+ {"path": "oya/index.html", "title": "親への感謝のことばメーカー", "lead": "誕生日、母の日・父の日、結婚式の手紙に。照れくさい感謝を、自分の言葉で。", "color": "#a86232", "cat": "家族"},
+ {"path": "fuufu/index.html", "title": "夫婦のねぎらいことばメーカー", "lead": "仕事から帰ってきたとき、家事や育児のあとに。慣れで省いてしまう一言を。", "color": "#b8573a", "cat": "家族"},
+ {"path": "kaigo/index.html", "title": "介護の声かけメーカー", "lead": "親や配偶者の介護、施設のお仕事に。食事、入浴、嫌がるときの声かけを。", "color": "#4f8a6e", "cat": "家族"},
+ {"path": "sofubo/index.html", "title": "祖父母への手紙メーカー", "lead": "敬老の日、誕生日、長寿のお祝いに。子どもから大人の孫まで、年齢に合った言葉で。", "color": "#7a5c9e", "cat": "家族"},
+ {"path": "buka/index.html", "title": "部下をねぎらうことばメーカー", "lead": "新人からベテラン、年上の部下まで。仕事ぶりをちゃんと見ていたことが伝わるねぎらいを。", "color": "#2c4a6e", "cat": "仕事"},
+ {"path": "houkoku/index.html", "title": "上司への報告・相談の切り出しメーカー", "lead": "ミスの報告、遅れの相談、休みや退職の相談に。最初のひと言と話す順番を。", "color": "#34506e", "cat": "仕事"},
+ {"path": "orei/index.html", "title": "お礼メールメーカー", "lead": "打ち合わせ、紹介、差し入れ、面接のあとに。相手がしてくれたことが伝わるお礼を。", "color": "#2f7a8f", "cat": "仕事"},
+ {"path": "owabi/index.html", "title": "お詫びメールメーカー", "lead": "納期の遅れ、ミス、連絡漏れに。事実、原因、対策の順に、誠意が伝わる文面を。", "color": "#4a5060", "cat": "仕事"},
+ {"path": "chourei/index.html", "title": "朝礼のひと言メーカー", "lead": "製造現場からオフィスまで。安全、品質、季節の話題を、30秒〜3分で。", "color": "#c4581f", "cat": "仕事"},
+ {"path": "soubetsu/index.html", "title": "送別会のあいさつメーカー", "lead": "送られる側も、送る側も。異動、転職、定年退職のあいさつを、1分〜3分で。", "color": "#6a4c93", "cat": "仕事"},
+ {"path": "kotowari/index.html", "title": "角を立てない断り方メーカー", "lead": "仕事の依頼、飲み会、頼みごと、勧誘に。嘘をつかずに、角を立てずに断る。", "color": "#556270", "cat": "仕事"},
+ {"path": "mensetsu/index.html", "title": "面接練習メーカー", "lead": "就職、転職、入試、昇進の面接に。AIが面接官になって、1問ずつ練習相手をしてくれる。", "color": "#3b3f4a", "cat": "練習相手"},
+ {"path": "eikaiwa/index.html", "title": "英会話の練習相手メーカー", "lead": "旅行、仕事の電話、雑談、面接に。レベルに合わせて、間違いもやさしく直してくれる。", "color": "#1f7a8c", "cat": "練習相手"},
+ {"path": "eigyou/index.html", "title": "営業トークの練習相手メーカー", "lead": "価格にうるさい客、決められない客、他社と比べる客に。本番前の切り返し練習を。", "color": "#3d5a80", "cat": "練習相手"},
+ {"path": "presen/index.html", "title": "プレゼンの聞き手メーカー", "lead": "社内の提案、取引先への説明、審査、発表に。聞き手になりきって質問してくれる。", "color": "#b5651d", "cat": "練習相手"},
+ {"path": "homeru/index.html", "title": "褒め・はげましプロンプトメーカー", "lead": "一人暮らし、挑戦の前、落ち込んだ日に。褒めてくれる・前向きな言葉をかけてくれるAIに。", "color": "#c0492f", "cat": "自分のため"},
+ {"path": "furikaeri/index.html", "title": "寝る前の振り返りメーカー", "lead": "良かったことを3つ、今日の出来事、明日の準備。反省会にしない、寝る前の5分を。", "color": "#3b4a7a", "cat": "自分のため"},
+ {"path": "katsu/index.html", "title": "喝を入れてくれるメーカー", "lead": "仕事、勉強、運動、片付けが進まない日に。小さな一歩まで背中を押してくれる。", "color": "#c62828", "cat": "自分のため"},
+ {"path": "kincho/index.html", "title": "緊張をほぐしてくれるメーカー", "lead": "面接、試験、発表、試合、検査の前に。あと数分でも、明日でも。", "color": "#3f8a8b", "cat": "自分のため"},
+ {"path": "kikiyaku/index.html", "title": "落ち込んだ日の聞き役メーカー", "lead": "誰かに話を聞いてほしい日に。アドバイスより先に、まず受け止めてくれる。", "color": "#6d6875", "cat": "自分のため"},
+ {"path": "kekkon/index.html", "title": "結婚式のスピーチメーカー", "lead": "友人代表、上司、親族、父の謝辞に。エピソードを入れて、忌み言葉なしで。", "color": "#a8823f", "cat": "行事"},
+ {"path": "kisetsu/index.html", "title": "年賀状・季節のあいさつメーカー", "lead": "年賀状、寒中見舞い、暑中見舞い、喪中はがきへの返事に。手書きのひと言まで。", "color": "#a32b2b", "cat": "行事"},
+ {"path": "okuyami/index.html", "title": "お悔やみのことばメーカー", "lead": "通夜・葬儀、メッセージ、お悔やみ状に。忌み言葉を避け、相手の負担にならない言葉を。", "color": "#3e3e48", "cat": "行事"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const card=m=>`<li><a class="card" href="${esc(m.path)}" style="--c:${esc(m.color)}"><h2>${esc(m.title)}</h2><p>${esc(m.lead)}</p><span class="go">つくる →</span></a></li>`;
+document.getElementById("all").innerHTML=CATS.map(c=>{const ms=MAKERS.filter(m=>m.cat===c);return ms.length?`<section class="cat"><h2>${esc(c)}<span>${ms.length}本</span></h2><ul class="list">${ms.map(card).join("")}</ul></section>`:""}).join("");
+document.getElementById("count").textContent=MAKERS.length;
+document.getElementById("jump").innerHTML=CATS.map((c,i)=>`<a href="#cat${i}">${esc(c)}</a>`).join("");
+document.querySelectorAll(".cat").forEach((el,i)=>el.id="cat"+i);
+}
+</script>
+</body>
+</html>

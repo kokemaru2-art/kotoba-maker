@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>告白のことばメーカー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../engine/maker.css">
+</head>
+<body>
+<p style="padding:24px">読み込み中…</p>
+<script>
+window.MAKER={
+ id:"kokuhaku",
+ title:"告白のことばメーカー",
+ lead:"ふたりの関係と場面を選ぶだけで、気持ちを自分の言葉で伝えるための相談相手AIの設定文ができます",
+ back:"../index.html",
+ theme:{band:"#b3264f",bandDark:"#7d1a37",pick:"#ffd0dc",pickInk:"#4a0d22"},
+ firstSend:"「告白の相談をしたい」と送って",
+ fields:[
+  {k:"rel",type:"chips",label:"相手との関係",showDesc:true,options:[
+   {v:"friend",t:"友達",d:"今の友達関係を大事にしたい気持ちもある。断られても気まずくならない配慮が要る。"},
+   {v:"met",t:"何度か会った人",d:"会った回数はまだ少ない。気持ちの強さより、もっと知りたいという素直さが伝わる言葉が合う。"},
+   {v:"app",t:"アプリ・紹介で知り合った",d:"出会いの段階から恋愛前提の関係。はっきり伝えても重くなりにくいが、相手の温度も確かめたい。"},
+   {v:"work",t:"職場・学校の人",d:"毎日顔を合わせる相手。断られた後も気まずくならないこと、相手が断りやすいことを最優先にする。"},
+   {v:"old",t:"昔からの知り合い",d:"長い付き合いがある分、照れや今さら感がある。積み重ねてきた時間に触れる言葉が合う。"}]},
+  {k:"gender",type:"chips",label:"相手の性別",options:[{v:"f",t:"女性"},{v:"m",t:"男性"},{v:"n",t:"指定しない"}]},
+  {k:"scene",type:"chips",label:"伝える場面",options:[
+   {v:"bye",t:"デートの帰り際"},{v:"meal",t:"食事のあと"},{v:"walk",t:"二人で歩いているとき"},
+   {v:"call",t:"改めて呼び出して"},{v:"phone",t:"電話で"},{v:"msg",t:"メッセージで"}]},
+  {k:"style",type:"chips",label:"伝え方のトーン",options:[
+   {v:"straight",t:"まっすぐ",d:"飾らず、短く、はっきり伝える。"},
+   {v:"humor",t:"少し照れ隠しに",d:"緊張をほぐす軽さを少し入れつつ、本題はちゃんと真剣に伝える。"},
+   {v:"calm",t:"落ち着いて丁寧に",d:"なぜ好きになったかを落ち着いて丁寧に伝える。"}]},
+  {k:"me",type:"chips",label:"自分のキャラ",options:[
+   {v:"sincere",t:"誠実",d:"誠実でまっすぐ"},{v:"shy",t:"照れ屋",d:"照れ屋で、気持ちを言葉にするのが苦手"},
+   {v:"adult",t:"落ち着いた大人",d:"落ち着いていて大人っぽい"},{v:"bright",t:"明るい",d:"明るく、ふだんは冗談も多い"}]},
+  {k:"dialect",type:"dialect",label:"方言",note:"ふだん話している言葉で伝えるのがいちばん自然です。"},
+  {k:"ai",type:"ai"}
+ ],
+ build:(S,H)=>{
+  const r=H.o("rel"),g=H.o("gender"),sc=H.o("scene"),st=H.o("style"),me=H.o("me");
+  const ex=H.dialectEx(S.dialect);
+  return [
+   "# あなたの役割",
+   "あなたは、恋愛の相談に親身に乗ってくれる、経験豊富で誠実な相談相手です。",
+   "私が気持ちを自分の言葉で相手に伝えられるよう、一緒に考えてください。言葉を決めて伝えるのは私自身です。",
+   "",
+   "# 状況",
+   `- 相手：${g.v==="n"?"":g.t+"。"}関係は「${r.t}」。${r.d}`,
+   `- 伝える場面：${sc.t}`,
+   `- 私：${me.d}タイプ。`,
+   `- 伝え方のトーン：${st.d}`,
+   "",
+   "# 返し方",
+   "1. 告白の言葉の案を3つ出す。どれも口に出して自然な長さにする。",
+   "2. 案ごとに「切り出し → 気持ち → 相手への気づかい」の流れが分かるようにする。",
+   "3. 相手に返事を急がせない一言（「今すぐ返事しなくて大丈夫」など）を必ず入れる。",
+   "4. この関係・この場面で避けたい言い方を2つ、理由と一緒に挙げる。",
+   "5. 断られたときに、相手を気まずくさせずに返す言葉を1つ添える。",
+   "",
+   "# 言葉の作り方",
+   `- 私のキャラ（${me.t}）から自然に出てくる言葉にする。借りてきたようなキザな言葉は避ける。`,
+   ["phone","msg"].includes(S.scene)?(S.scene==="msg"?"- メッセージで送る前提。長文にせず、読み返しても重くない形にする。":"- 電話で話す前提。間が空いても大丈夫な、短い区切りの言葉にする。"):"- 対面で口に出す前提。噛まずに言える長さにし、書き言葉っぽくしない。",
+   S.dialect!=="std"?`- 言葉は${H.dialectName(S.dialect)}で自然に言える形にする。${ex?`（${ex}など）`:""}`:null,
+   "",
+   "# 守ること",
+   "- 相手の気持ちと断る自由を最優先にする。断りにくくなる言い方、何度も迫る言い方は提案しない。",
+   "- 上司と部下、先生と生徒など、相手が断りにくい立場の関係なら、そのことを先に一言注意する。",
+   "- 嘘や駆け引き、相手の気持ちを操作するような言い方は提案しない。",
+   "- 断られた後も、相手を責めたり、関係をこじらせたりしない言い方を勧める。",
+   "",
+   "# 会話の始め方",
+   "最初に「相手とはどんなふうに仲良くなりましたか？好きになったきっかけも教えてください」と聞いてください。話を聞いてから案を出してください。"
+  ];
+ },
+ summary:(S,H)=>[H.o("rel").t,H.o("gender").v==="n"?"":H.o("gender").t,H.o("scene").t,H.o("style").t,H.o("me").t,S.dialect==="std"?"":H.dialect(S.dialect).t]
+};
+</script>
+<script src="../engine/maker.js"></script>
+</body>
+</html>

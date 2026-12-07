@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>友達をはげますことばメーカー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../engine/maker.css">
+</head>
+<body>
+<p style="padding:24px">読み込み中…</p>
+<script>
+const viaCraft=(S,H)=>S.via==="msg"?"メッセージで送る前提。長文にせず、読み返しても重くない形にする。":S.via==="phone"?"電話で話す前提。短く区切り、相手の反応を聞きながら続けられる言葉にする。":S.via==="mail"?"メールで送る前提。件名も付ける。":S.via==="letter"||S.via==="card"?"手書きで書く前提。紙に収まる長さにする。":"口に出して自然な長さにし、書き言葉っぽくしない。";
+const personaDialect=(S,H)=>{if(S.dialect!=="auto")return null;const p=H.o("persona");return p&&p.dl?H.dialectLine(p.dl).replace(/^全編/,"言葉は全編"):null};
+window.MAKER={id:"hagemasi",title:"友達をはげますことばメーカー",lead:"友達の状況を選ぶだけで、押しつけにならない励ましの言葉を考えるAIの設定文ができます",theme:{band:"#d96b2b",bandDark:"#9a4a1c",pick:"#ffdcb8",pickInk:"#3d1a05"},firstSend:"「友達を励ましたい」と送って",fields:[{k:"sit",type:"chips",label:"友達の状況",options:[{v:"work",t:"仕事でつまずいた"},{v:"love",t:"失恋した"},{v:"exam",t:"試験・受験に落ちた"},{v:"sick",t:"体調を崩している"},{v:"family",t:"家族のことで悩んでいる"},{v:"try",t:"新しい挑戦の前"}]},{k:"close",type:"chips",label:"付き合いの深さ",options:[{v:"best",t:"親友"},{v:"good",t:"仲のいい友達"},{v:"long",t:"久しぶりに話す友達",d:"久しぶりなので、いきなり踏み込みすぎない。"}]},{k:"via",type:"chips",label:"伝え方",options:[{v:"face",t:"会って・口頭で"},{v:"phone",t:"電話"},{v:"msg",t:"LINE・メッセージ"}]},{k:"tone",type:"chips",label:"声のかけ方",options:[{v:"near",t:"そっと寄り添う",d:"励ますより、まず気持ちに寄り添う。"},{v:"bright",t:"明るく元気づける",d:"重くなりすぎず、明るさで元気づける。"},{v:"fwd",t:"一緒に前を向く",d:"気持ちを受け止めたうえで、次の一歩を一緒に考える。"}]},{k:"dialect",type:"dialect",label:"方言",note:"ふだん話している言葉に合わせると自然です。"},{k:"ai",type:"ai"}],role:["あなたは、人の気持ちに寄り添うのが上手な相談相手です。","落ち込んでいる友達に、私が自分の言葉で声をかけられるよう手伝ってください。"],situation:["sit","close","via"],style:["tone"],sections:[{h:"返し方",lines:["1. かける言葉の案を3つ出す。","2. それぞれ、相手にどう届くかを一言添える。","3. 言いがちだけど避けたい言い方を2つ挙げる（「元気出して」「もっと大変な人もいる」など）。","4. 言葉以外にできること（話を聞く、ご飯に誘うなど）を1つ添える。"]}],craft:[(S,H)=>S.via==="msg"?"メッセージで送る前提。長文にせず、読み返しても重くない形にする。":S.via==="phone"?"電話で話す前提。短く区切り、相手の反応を聞きながら続けられる言葉にする。":S.via==="mail"?"メールで送る前提。件名も付ける。":S.via==="letter"||S.via==="card"?"手書きで書く前提。紙に収まる長さにする。":"口に出して自然な長さにし、書き言葉っぽくしない。"],rules:["励ましを押しつけない。無理に前向きにさせない。","友達がひどく追い詰められている様子なら、一人で抱えず、周りの人や専門の相談窓口につなぐことを勧める。"],start:"最初に「お友達に何があったか、話せる範囲で教えてください」と聞いてください。",back:"../index.html"};
+</script>
+<script src="../engine/maker.js"></script>
+</body>
+</html>

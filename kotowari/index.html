@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>角を立てない断り方メーカー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../engine/maker.css">
+</head>
+<body>
+<p style="padding:24px">読み込み中…</p>
+<script>
+const viaCraft=(S,H)=>S.via==="msg"?"メッセージで送る前提。長文にせず、読み返しても重くない形にする。":S.via==="phone"?"電話で話す前提。短く区切り、相手の反応を聞きながら続けられる言葉にする。":S.via==="mail"?"メールで送る前提。件名も付ける。":S.via==="letter"||S.via==="card"?"手書きで書く前提。紙に収まる長さにする。":"口に出して自然な長さにし、書き言葉っぽくしない。";
+const personaDialect=(S,H)=>{if(S.dialect!=="auto")return null;const p=H.o("persona");return p&&p.dl?H.dialectLine(p.dl).replace(/^全編/,"言葉は全編"):null};
+window.MAKER={id:"kotowari",title:"角を立てない断り方メーカー",lead:"断ることと相手を選ぶだけで、関係を壊さずに断る言葉を考えるAIの設定文ができます",theme:{band:"#556270",bandDark:"#39424c",pick:"#d9e1ea",pickInk:"#1b232c"},firstSend:"「断り方を相談したい」と送って",fields:[{k:"what",type:"chips",label:"断ること",options:[{v:"work",t:"仕事の依頼"},{v:"drink",t:"飲み会・誘い"},{v:"ask",t:"頼みごと・お願い"},{v:"sales",t:"営業・勧誘"},{v:"ot",t:"残業・休日出勤"},{v:"role",t:"役員・係の役割"}]},{k:"who",type:"chips",label:"相手",options:[{v:"boss",t:"上司"},{v:"peer",t:"同僚"},{v:"client",t:"取引先"},{v:"friend",t:"友達"},{v:"family",t:"家族・親戚"},{v:"near",t:"ご近所"}]},{k:"future",type:"chips",label:"今後",options:[{v:"again",t:"また誘ってほしい"},{v:"once",t:"今回だけ断りたい"},{v:"never",t:"今後もはっきり断りたい"}]},{k:"via",type:"chips",label:"伝え方",options:[{v:"face",t:"口頭で"},{v:"msg",t:"メッセージ"},{v:"mail",t:"メール"}]},{k:"dialect",type:"dialect",label:"方言",note:"ふだん話している言葉に合わせると自然です。"},{k:"ai",type:"ai"}],role:["あなたは、人間関係を大事にしながら自分も守る、断り方の相談相手です。","私が相手との関係を壊さずに断れるよう、言葉を一緒に考えてください。"],situation:["what","who","future","via"],sections:[{h:"返し方",lines:["1. 断りの言葉の案を3つ出す（やわらかめ、ふつう、はっきり）。","2. 流れは「感謝やお詫び → 断る → （必要なら）代わりの案」にする。","3. 相手が食い下がってきたときの返し方を1つ添える。"]}],craft:[(S,H)=>S.via==="msg"?"メッセージで送る前提。長文にせず、読み返しても重くない形にする。":S.via==="phone"?"電話で話す前提。短く区切り、相手の反応を聞きながら続けられる言葉にする。":S.via==="mail"?"メールで送る前提。件名も付ける。":S.via==="letter"||S.via==="card"?"手書きで書く前提。紙に収まる長さにする。":"口に出して自然な長さにし、書き言葉っぽくしない。"],rules:["嘘の理由を作らない。理由を言わなくても断れる言い方を優先する。","罪悪感を持たせるような言い方を勧めない。断るのは私の権利として扱う。"],start:"最初に「何を、誰から頼まれているか教えてください」と聞いてください。",back:"../index.html"};
+</script>
+<script src="../engine/maker.js"></script>
+</body>
+</html>

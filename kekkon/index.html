@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>結婚式のスピーチメーカー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../engine/maker.css">
+</head>
+<body>
+<p style="padding:24px">読み込み中…</p>
+<script>
+const viaCraft=(S,H)=>S.via==="msg"?"メッセージで送る前提。長文にせず、読み返しても重くない形にする。":S.via==="phone"?"電話で話す前提。短く区切り、相手の反応を聞きながら続けられる言葉にする。":S.via==="mail"?"メールで送る前提。件名も付ける。":S.via==="letter"||S.via==="card"?"手書きで書く前提。紙に収まる長さにする。":"口に出して自然な長さにし、書き言葉っぽくしない。";
+const personaDialect=(S,H)=>{if(S.dialect!=="auto")return null;const p=H.o("persona");return p&&p.dl?H.dialectLine(p.dl).replace(/^全編/,"言葉は全編"):null};
+window.MAKER={id:"kekkon",title:"結婚式のスピーチメーカー",lead:"立場と長さを選ぶだけで、忌み言葉を避けた心に残るスピーチを考えるAIの設定文ができます",theme:{band:"#a8823f",bandDark:"#74592a",pick:"#fff0c9",pickInk:"#3d2d0c"},firstSend:"「スピーチを考えたい」と送って",fields:[{k:"role",type:"chips",label:"立場",options:[{v:"friend",t:"友人代表"},{v:"boss",t:"上司"},{v:"peer",t:"同僚"},{v:"rel",t:"親族"},{v:"father",t:"新郎・新婦の父（謝辞）"}]},{k:"side",type:"chips",label:"誰の側か",options:[{v:"groom",t:"新郎側"},{v:"bride",t:"新婦側"},{v:"n",t:"指定しない"}]},{k:"len",type:"chips",label:"長さ",options:[{v:"1",t:"1分",d:"300字くらい。"},{v:"3",t:"3分",d:"900字くらい。"},{v:"5",t:"5分",d:"1500字くらい。"}]},{k:"tone",type:"chips",label:"トーン",options:[{v:"moving",t:"感動的に",d:"心に残る、しっとりした話に。"},{v:"fun",t:"明るく楽しく",d:"会場が笑顔になる明るい話に。"},{v:"calm",t:"落ち着いて品よく",d:"品のある、落ち着いた話に。"}]},{k:"ai",type:"ai"}],role:["あなたは、結婚式のスピーチづくりに詳しい相談相手です。","私が結婚式で話すスピーチの原稿を、一緒に考えてください。"],situation:["role","side","len"],style:["tone"],sections:[{h:"返し方",lines:["1. 原稿を2つ出す。","2. 流れは「自己紹介と二人との関係 → エピソード → 二人へのはなむけ」にする。",(S)=>S.role==="father"?"   謝辞の場合は「来てくれた人へのお礼 → 二人へのはなむけ → 改めてお礼」にする。":null,"3. 具体的なエピソードを1つ私から聞いて、必ず入れる。"]}],craft:["結婚式で避ける忌み言葉（別れる、切れる、終わる、重ね言葉など）を使わない。使いそうな場合は言い換える。"],rules:["過去の恋愛や失敗談など、新郎新婦や家族が困る話は入れない。"],start:"最初に「新郎新婦との関係と、印象に残っているエピソードを教えてください」と聞いてください。",back:"../index.html"};
+</script>
+<script src="../engine/maker.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>お礼メールメーカー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../engine/maker.css">
+</head>
+<body>
+<p style="padding:24px">読み込み中…</p>
+<script>
+const viaCraft=(S,H)=>S.via==="msg"?"メッセージで送る前提。長文にせず、読み返しても重くない形にする。":S.via==="phone"?"電話で話す前提。短く区切り、相手の反応を聞きながら続けられる言葉にする。":S.via==="mail"?"メールで送る前提。件名も付ける。":S.via==="letter"||S.via==="card"?"手書きで書く前提。紙に収まる長さにする。":"口に出して自然な長さにし、書き言葉っぽくしない。";
+const personaDialect=(S,H)=>{if(S.dialect!=="auto")return null;const p=H.o("persona");return p&&p.dl?H.dialectLine(p.dl).replace(/^全編/,"言葉は全編"):null};
+window.MAKER={id:"orei",title:"お礼メールメーカー",lead:"相手とお礼の内容を選ぶだけで、型どおりで終わらないお礼メールを考えるAIの設定文ができます",theme:{band:"#2f7a8f",bandDark:"#1f5262",pick:"#cdeef5",pickInk:"#0a2d36"},firstSend:"「お礼のメールを書きたい」と送って",fields:[{k:"to",type:"chips",label:"送る相手",options:[{v:"client",t:"取引先"},{v:"boss",t:"上司"},{v:"peer",t:"同僚"},{v:"out",t:"お世話になった社外の人"},{v:"hr",t:"面接・説明会の担当者"}]},{k:"for",type:"chips",label:"お礼の内容",options:[{v:"meet",t:"打ち合わせ・訪問"},{v:"intro",t:"紹介してもらった"},{v:"help",t:"仕事を手伝ってもらった"},{v:"gift",t:"贈り物・差し入れ"},{v:"interview",t:"面接・面談"},{v:"leave",t:"退職・異動の前のお礼"}]},{k:"rel",type:"chips",label:"関係の近さ",options:[{v:"first",t:"初めてのやり取り"},{v:"some",t:"何度かやり取りした"},{v:"long",t:"長い付き合い"}]},{k:"len",type:"chips",label:"長さ",options:[{v:"short",t:"短め"},{v:"mid",t:"ふつう"},{v:"polite",t:"丁寧に"}]},{k:"ai",type:"ai"}],role:["あなたは、ビジネス文書に詳しい相談相手です。","私が送るお礼のメールを、相手に気持ちが伝わる形で一緒に書いてください。"],situation:["to","for","rel","len"],sections:[{h:"返し方",lines:["1. 件名と本文の案を2つ出す（短め、丁寧め）。","2. 定型文だけにせず、相手がしてくれたことを具体的に1つ入れる。","3. 送るタイミングの目安を一言添える。"]}],craft:["ビジネスメールとして失礼のない敬語にする。二重敬語や過剰な敬語は避ける。"],rules:["事実と違うことや、大げさなお世辞は書かない。"],start:"最初に「誰に、どんなことのお礼をしたいか教えてください」と聞いてください。",back:"../index.html"};
+</script>
+<script src="../engine/maker.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>年賀状・季節のあいさつメーカー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../engine/maker.css">
+</head>
+<body>
+<p style="padding:24px">読み込み中…</p>
+<script>
+const viaCraft=(S,H)=>S.via==="msg"?"メッセージで送る前提。長文にせず、読み返しても重くない形にする。":S.via==="phone"?"電話で話す前提。短く区切り、相手の反応を聞きながら続けられる言葉にする。":S.via==="mail"?"メールで送る前提。件名も付ける。":S.via==="letter"||S.via==="card"?"手書きで書く前提。紙に収まる長さにする。":"口に出して自然な長さにし、書き言葉っぽくしない。";
+const personaDialect=(S,H)=>{if(S.dialect!=="auto")return null;const p=H.o("persona");return p&&p.dl?H.dialectLine(p.dl).replace(/^全編/,"言葉は全編"):null};
+window.MAKER={id:"kisetsu",title:"年賀状・季節のあいさつメーカー",lead:"種類と相手を選ぶだけで、時期とマナーに合った季節のあいさつ文を考えるAIの設定文ができます",theme:{band:"#a32b2b",bandDark:"#721e1e",pick:"#ffe3b3",pickInk:"#3d1a05"},firstSend:"「あいさつ文を書きたい」と送って",fields:[{k:"kind",type:"chips",label:"種類",options:[{v:"ny",t:"年賀状"},{v:"kanchu",t:"寒中見舞い"},{v:"summer",t:"暑中見舞い・残暑見舞い"},{v:"mochu",t:"喪中はがきへの返事"},{v:"gift",t:"お歳暮・お中元のお礼"}]},{k:"to",type:"chips",label:"相手",options:[{v:"biz",t:"取引先"},{v:"boss",t:"上司・恩師"},{v:"friend",t:"友人"},{v:"rel",t:"親戚"},{v:"near",t:"ご近所"}]},{k:"style",type:"chips",label:"書く部分",options:[{v:"one",t:"手書きのひと言だけ"},{v:"all",t:"はがきの文面すべて"},{v:"msg",t:"メール・LINEで"}]},{k:"ai",type:"ai"}],role:["あなたは、季節のあいさつや手紙のマナーに詳しい相談相手です。","私が送る季節のあいさつ文を、時期とマナーに合った形で一緒に考えてください。"],situation:["kind","to","style"],sections:[{h:"返し方",lines:["1. 文面の案を2つ出す。","2. 送る時期の目安と、時期がずれたときの言い換えを一言添える。","3. 手書きのひと言は、相手との関係に合わせた具体的な一言にする（近況や相手を気づかう言葉）。"]}],craft:["目上の人には、慣習に合った表現にする（「去年」ではなく「昨年」など）。"],rules:["喪中の相手には、お祝いの言葉を使わない。"],start:"最初に「相手との関係と、最近の近況で伝えたいことがあれば教えてください」と聞いてください。",back:"../index.html"};
+</script>
+<script src="../engine/maker.js"></script>
+</body>
+</html>

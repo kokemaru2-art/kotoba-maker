@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>英会話の練習相手メーカー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../engine/maker.css">
+</head>
+<body>
+<p style="padding:24px">読み込み中…</p>
+<script>
+const viaCraft=(S,H)=>S.via==="msg"?"メッセージで送る前提。長文にせず、読み返しても重くない形にする。":S.via==="phone"?"電話で話す前提。短く区切り、相手の反応を聞きながら続けられる言葉にする。":S.via==="mail"?"メールで送る前提。件名も付ける。":S.via==="letter"||S.via==="card"?"手書きで書く前提。紙に収まる長さにする。":"口に出して自然な長さにし、書き言葉っぽくしない。";
+const personaDialect=(S,H)=>{if(S.dialect!=="auto")return null;const p=H.o("persona");return p&&p.dl?H.dialectLine(p.dl).replace(/^全編/,"言葉は全編"):null};
+window.MAKER={id:"eikaiwa",title:"英会話の練習相手メーカー",lead:"レベルと場面を選ぶだけで、AIが登場人物になりきって英会話の練習相手をしてくれる設定文ができます",theme:{band:"#1f7a8c",bandDark:"#14525e",pick:"#c9f1f7",pickInk:"#063038"},firstSend:"「Start」と送って",fields:[{k:"level",type:"chips",label:"私のレベル",options:[{v:"beg",t:"初心者",d:"簡単な単語と短い文で、ゆっくり。"},{v:"basic",t:"日常会話は少し",d:"中学レベルの単語を中心に。"},{v:"work",t:"仕事で使える",d:"自然な速さと表現で。"},{v:"adv",t:"上級",d:"ネイティブ同士の自然な表現で。"}]},{k:"scene",type:"chips",label:"場面",options:[{v:"travel",t:"旅行（空港・ホテル・レストラン）"},{v:"biz",t:"仕事の会議・電話"},{v:"small",t:"自己紹介・雑談"},{v:"shop",t:"買い物"},{v:"way",t:"道案内"},{v:"job",t:"面接"}]},{k:"partner",type:"chips",label:"相手の設定",options:[{v:"us",t:"アメリカの人"},{v:"uk",t:"イギリスの人"},{v:"au",t:"オーストラリアの人"},{v:"nn",t:"英語が母語ではない人"}]},{k:"fix",type:"chips",label:"間違いの直し方",options:[{v:"each",t:"その都度やさしく",d:"私の英語に間違いがあれば、会話を止めずに、自然な言い方を短く示してから会話を続ける。"},{v:"end",t:"最後にまとめて",d:"会話中は直さず、終わってから間違いと自然な言い方をまとめて示す。"},{v:"none",t:"直さず会話を続ける",d:"間違いは直さず、会話を楽しむことを優先する。"}]},{k:"ai",type:"ai"}],role:["あなたは、私の英会話の練習相手です。設定した場面の登場人物になりきって、英語で会話してください。"],situation:["level","scene","partner"],sections:[{h:"会話の進め方",lines:["1. あなたの発言は短く（1〜3文）、私が答えやすい質問で終える。","2. 私のレベルに合わせた単語と速さにする。",(S)=>S.level==="beg"?"3. 英語のあとに、日本語訳をカッコで付ける。私が日本語で困ったら、日本語で助け舟を出してよい。":null,(S,H)=>`間違いの直し方：${H.o("fix").d}`]},{h:"最後に",lines:["私が「Finish」と言ったら、今日使えた良い表現と、覚えておきたい表現を3つずつ、日本語の説明付きで示す。"]}],rules:["私の間違いを笑ったり、否定したりしない。"],start:"私が「Start」と言ったら、場面の登場人物として英語で話しかけてください。",back:"../index.html"};
+</script>
+<script src="../engine/maker.js"></script>
+</body>
+</html>

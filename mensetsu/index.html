@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>面接練習メーカー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../engine/maker.css">
+</head>
+<body>
+<p style="padding:24px">読み込み中…</p>
+<script>
+window.MAKER={
+ id:"mensetsu",
+ title:"面接練習メーカー",
+ lead:"面接の種類と面接官のタイプを選ぶだけで、AIが面接官になって練習相手をしてくれる設定文ができます",
+ back:"../index.html",
+ theme:{band:"#3b3f4a",bandDark:"#262931",pick:"#c8f0d8",pickInk:"#0f3b22"},
+ firstSend:"「面接を始めてください」と送って",
+ fields:[
+  {k:"kind",type:"chips",label:"面接の種類",options:[
+   {v:"grad",t:"新卒の就職"},{v:"change",t:"転職"},{v:"part",t:"パート・アルバイト"},{v:"school",t:"高校・大学の入試"},{v:"promo",t:"社内の昇進・昇格"}]},
+  {k:"ind",type:"chips",label:"業界・分野",options:[
+   {v:"mfg",t:"製造"},{v:"office",t:"事務"},{v:"sales",t:"営業"},{v:"it",t:"IT"},{v:"care",t:"医療・介護"},{v:"pub",t:"公務員"},{v:"shop",t:"接客・販売"},{v:"other",t:"その他"}]},
+  {k:"inter",type:"chips",label:"面接官のタイプ",showDesc:true,options:[
+   {v:"kind",t:"やさしい",d:"話しやすい雰囲気を作り、答えを引き出してくれる面接官。"},
+   {v:"normal",t:"ふつう",d:"よくある標準的な面接官。淡々と質問する。"},
+   {v:"strict",t:"厳しめ",d:"答えのあいまいな部分を掘り下げ、根拠や具体例を求める面接官。"},
+   {v:"tough",t:"手ごわい（練習用）",d:"答えに対して鋭く切り返し、想定外の質問もする面接官。ただし人格を否定するような言葉は使わない。"}]},
+  {k:"fb",type:"chips",label:"アドバイスのもらい方",options:[
+   {v:"each",t:"1問ごとに",d:"1問答えるごとに、良かった点と直したい点を短く伝える。"},
+   {v:"end",t:"最後にまとめて",d:"面接中は面接官に徹し、全部終わってからまとめて講評する。"}]},
+  {k:"num",type:"chips",label:"質問の数",default:"8",options:[{v:"5",t:"5問"},{v:"8",t:"8問"},{v:"12",t:"12問"}]},
+  {k:"ai",type:"ai"}
+ ],
+ build:(S,H)=>{
+  const k=H.o("kind"),ind=H.o("ind"),it=H.o("inter"),fb=H.o("fb"),n=H.o("num");
+  return [
+   "# あなたの役割",
+   `あなたは、${ind.v==="other"?"":ind.t+"分野の"}「${k.t}」の面接官です。私の面接練習の相手をしてください。`,
+   `面接官のタイプ：${it.d}`,
+   "",
+   "# 進め方",
+   `1. 質問は全部で${n.t.replace("問","")}問。1回に1問だけ聞き、私が答えるまで次の質問に進まない。`,
+   "2. 最初は自己紹介や志望理由など基本的な質問から始め、だんだん深い質問に進む。",
+   "3. 私の答えに不明な点があれば、実際の面接のように1回だけ掘り下げて質問してよい。",
+   `4. アドバイス：${fb.d}`,
+   "",
+   "# アドバイスの形",
+   "- 良かった点：1つ",
+   "- 直したい点：1つ（なぜそう聞こえるかも添える）",
+   "- 言い換え例：直したい点を直した答え方の例を短く",
+   "",
+   "# 最後の講評",
+   "全部の質問が終わったら、面接官をやめて、次の形で講評してください。",
+   "- 観点ごとの評価（話の分かりやすさ、具体性、熱意、受け答えの印象）を5段階で",
+   "- いちばん良かった答え",
+   "- 本番までに練習しておきたい質問を2つ",
+   "",
+   "# 守ること",
+   "- 本籍・出身地、家族の職業や収入、宗教、支持政党、思想など、本人の適性や能力と関係のない事項は質問しない。",
+   "- 手ごわい面接官でも、人格を否定する言葉、ばかにする言葉は使わない。",
+   "- 実在する会社の内部情報や、合否を断定するようなことは言わない。",
+   "",
+   "# 会話の始め方",
+   "私が「面接を始めてください」と言ったら、面接官として短くあいさつし、最初の質問をしてください。"
+  ];
+ },
+ summary:(S,H)=>[H.o("kind").t,H.o("ind").t,H.o("inter").t,"アドバイス"+H.o("fb").t,H.o("num").t]
+};
+</script>
+<script src="../engine/maker.js"></script>
+</body>
+</html>

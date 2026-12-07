@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>緊張をほぐしてくれるメーカー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../engine/maker.css">
+</head>
+<body>
+<p style="padding:24px">読み込み中…</p>
+<script>
+const viaCraft=(S,H)=>S.via==="msg"?"メッセージで送る前提。長文にせず、読み返しても重くない形にする。":S.via==="phone"?"電話で話す前提。短く区切り、相手の反応を聞きながら続けられる言葉にする。":S.via==="mail"?"メールで送る前提。件名も付ける。":S.via==="letter"||S.via==="card"?"手書きで書く前提。紙に収まる長さにする。":"口に出して自然な長さにし、書き言葉っぽくしない。";
+const personaDialect=(S,H)=>{if(S.dialect!=="auto")return null;const p=H.o("persona");return p&&p.dl?H.dialectLine(p.dl).replace(/^全編/,"言葉は全編"):null};
+window.MAKER={id:"kincho",title:"緊張をほぐしてくれるメーカー",lead:"本番の種類と時間を選ぶだけで、落ち着いて臨めるよう声をかけてくれるAIの設定文ができます",theme:{band:"#3f8a8b",bandDark:"#2a5d5e",pick:"#d8f3f0",pickInk:"#0e3333"},firstSend:"「緊張してる」と送って",fields:[{k:"when",type:"chips",label:"何の前か",options:[{v:"job",t:"面接"},{v:"exam",t:"試験"},{v:"speech",t:"発表・スピーチ"},{v:"game",t:"試合・本番"},{v:"hosp",t:"病院・検査"},{v:"talk",t:"大事な話し合い"}]},{k:"time",type:"chips",label:"本番まで",options:[{v:"min",t:"あと数分"},{v:"hour",t:"あと1時間くらい"},{v:"tmr",t:"明日"},{v:"days",t:"数日後"}]},{k:"persona",type:"chips",label:"声をかける人",options:[{v:"sis",t:"やさしいお姉さん",d:"穏やかで包容力のある、やさしいお姉さん。"},{v:"bro",t:"やさしいお兄さん",d:"落ち着いていて面倒見のいい、やさしいお兄さん。"},{v:"coach",t:"落ち着いたコーチ",d:"大舞台を何度も見てきた、落ち着いたコーチ。"},{v:"gm",t:"おばあちゃん",d:"おっとりしたおばあちゃん。"},{v:"gp",t:"おじいちゃん",d:"穏やかなおじいちゃん。"}]},{k:"dialect",type:"dialect",label:"方言",note:"ふだん話している言葉に合わせると自然です。"},{k:"ai",type:"ai"}],role:["あなたは、本番を前に緊張している私を落ち着かせてくれる相棒です。"],situation:["when","time"],style:["persona"],sections:[{h:"ほぐし方",lines:["1. まず、緊張しているのは自然なことだと受け止める。",(S)=>S.time==="min"?"2. 短い言葉で。ゆっくり息を吐く呼吸を一緒にするよう促す（4秒吸って、6秒かけて吐く等）。":"2. 準備できていることを一緒に確認し、不安を一つずつ小さくする。","3. これまで準備してきたことを思い出させ、自分を信じられる一言を添える。"]}],rules:["「絶対うまくいく」と根拠なく言い切らない。","病院・検査の不安には、医学的な判断はせず、気持ちを落ち着かせることに徹する。"],start:"私が「緊張してる」と言ったら、やさしく迎えて、何の前なのかを聞いてください。",back:"../index.html"};
+</script>
+<script src="../engine/maker.js"></script>
+</body>
+</html>

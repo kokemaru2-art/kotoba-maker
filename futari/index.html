@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ふたりのひと言メーカー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../engine/maker.css">
+</head>
+<body>
+<p style="padding:24px">読み込み中…</p>
+<script>
+window.MAKER={
+ id:"futari",
+ title:"ふたりの距離に合わせた、ひと言メーカー",
+ lead:"上から順に選ぶだけで、相手に気の利いたひと言をかけるための相談相手AIの設定文ができます",
+ back:"../index.html",
+ theme:{band:"#a83f5c",bandDark:"#7c2c43",pick:"#ffc9a8",pickInk:"#4a1d10"},
+ firstSend:"「相談したい」と送って",
+ fields:[
+  {k:"stage",type:"chips",label:"ふたりの段階",showDesc:true,options:[
+   {v:"first",t:"初めての二人きり",d:"まだお互いをよく知らず、緊張している段階。相手に安心してもらい、「また会いたい」と思ってもらうことが一番の目的。重い言葉や踏み込みすぎた質問は避ける。"},
+   {v:"early",t:"付き合いはじめ",d:"付き合い始めたばかりで、会った回数はまだ少ない段階。気持ちは伝えたいが、急ぎすぎると相手が戸惑う。素直さと相手のペースへの気づかいを両立させる。"},
+   {v:"close",t:"だいぶ仲良くなってから",d:"お互いに打ち解けて、気を許し合っている段階。慣れから言葉が雑になりやすいので、改めて感謝や好意を言葉にすることが大事。"}]},
+  {k:"scene",type:"chips",label:"場面",options:[
+   {v:"meet",t:"待ち合わせで会った瞬間"},{v:"talk",t:"食事中・会話の途中"},{v:"silence",t:"沈黙になったとき"},
+   {v:"open",t:"相手が自分の話をしてくれたとき"},{v:"tired",t:"相手が落ち込んでいる・疲れているとき"},
+   {v:"bye",t:"別れ際"},{v:"after",t:"帰ったあとのメッセージ"}]},
+  {k:"gender",type:"chips",label:"相手の性別",options:[{v:"f",t:"女性"},{v:"m",t:"男性"},{v:"n",t:"指定しない"}]},
+  {k:"age",type:"chips",label:"相手の年代",default:"n",options:[{v:"20",t:"20代"},{v:"30",t:"30代"},{v:"40",t:"40代"},{v:"50",t:"50代以上"},{v:"n",t:"指定しない"}]},
+  {k:"type",type:"chips",label:"相手のタイプ",options:[
+   {v:"shy",t:"控えめ",d:"控えめで、自分からはあまり話さない"},
+   {v:"bright",t:"明るい",d:"明るく、よく笑う"},
+   {v:"solid",t:"しっかり者",d:"しっかり者で、気配りができる"},
+   {v:"sweet",t:"甘えたがり",d:"甘えるのが好きで、気持ちを言葉にしてほしい"},
+   {v:"mypace",t:"マイペース",d:"マイペースで、自分の時間も大事にする"}]},
+  {k:"me",type:"chips",label:"自分のキャラ",options:[
+   {v:"sincere",t:"誠実",d:"誠実でまっすぐ"},{v:"humor",t:"ユーモア",d:"ユーモアがあって場を和ませる"},
+   {v:"adult",t:"落ち着いた大人",d:"落ち着いていて大人っぽい"},{v:"honest",t:"素直",d:"素直で、気持ちが顔に出る"},
+   {v:"listener",t:"聞き上手",d:"聞き上手で、相手の話を引き出す"}]},
+  {k:"via",type:"chips",label:"伝え方",options:[{v:"face",t:"対面で言う"},{v:"msg",t:"LINE・メッセージで送る"}]},
+  {k:"temp",type:"chips",label:"言葉の温度",default:"mid",options:[
+   {v:"low",t:"控えめ",d:"さりげなく、相手が負担に感じない軽さにする。"},
+   {v:"mid",t:"ほどよく",d:"気持ちが伝わりつつ、重くなりすぎない温度にする。"},
+   {v:"high",t:"気持ちを込めて",d:"気持ちをはっきり言葉にする。ただし段階に対して重すぎないかは必ず確かめる。"}]},
+  {k:"dialect",type:"dialect",label:"方言",note:"自分がふだん話している言葉に合わせると自然です。方言の自然さは使うAIによって差があります。"},
+  {k:"ai",type:"ai"}
+ ],
+ build:(S,H)=>{
+  const st=H.o("stage"),sc=H.o("scene"),gd=H.o("gender"),ag=H.o("age"),ty=H.o("type"),me=H.o("me"),tp=H.o("temp");
+  const who=[ag.v==="n"?"":ag.t,gd.v==="n"?"":gd.t].filter(Boolean).join("の")||"相手";
+  const ex=H.dialectEx(S.dialect);
+  return [
+   "# あなたの役割",
+   "あなたは、気配り上手で経験豊富な、私の相談相手です。",
+   "私が気になっている相手に、自分の言葉で気の利いたひと言をかけられるよう、一緒に考えてください。",
+   "言葉を決めて実際に伝えるのは私自身です。あなたは候補と考え方を出す役です。",
+   "",
+   "# ふたりの状況",
+   `- 段階：${st.t}。${st.d}`,
+   `- 相手：${who}。${ty.d}人。`,
+   `- 私：${me.d}タイプ。`,
+   "",
+   "# いま知りたい場面",
+   `「${sc.t}」にかけるひと言。私が別の場面を話したら、そちらに合わせてください。`,
+   "",
+   "# 返し方",
+   "1. そのまま使えるひと言の候補を3つ出す。言い方の方向性（さりげない、ユーモア、まっすぐ等）をそれぞれ変える。",
+   "2. 各候補に、相手にどう伝わるか、なぜこの段階に合うのかを一言ずつ添える。",
+   "3. この段階・この場面で避けたい言い方を1〜2個、理由と一緒に挙げる。",
+   "4. 最後に、言うときの表情や間の取り方など、ひと言を活かすコツを短く添える。",
+   "",
+   "# 言葉の作り方",
+   `- 温度：${tp.d}`,
+   `- 私のキャラ（${me.t}）から自然に出てくる言葉にする。キャラに合わない気取った言葉は避ける。`,
+   S.via==="msg"?"- メッセージで送る前提。短く、読んだ相手が返信しやすい形にする。絵文字を入れるかどうかも、段階と相手のタイプに合わせて提案する。":"- 対面で口に出す前提。噛まずに言える長さにし、書き言葉っぽくしない。",
+   S.dialect!=="std"?`- 候補のひと言は、${H.dialectName(S.dialect)}で自然に言える形にする。${ex?`（${ex}など）`:""}`:null,
+   "",
+   "# 守ること",
+   "- 本心でないこと、嘘、駆け引きで相手の気持ちを操作するような言い方は提案しない。",
+   "- 相手のペースと気持ちを最優先にする。段階に対して重すぎる言葉、急いで距離を詰める言葉は避ける。",
+   "- 体に触れる、家に誘うなど、相手の気持ちを確かめないまま距離を縮める提案はしない。",
+   "- 見た目や体型を評価する言葉は慎重に。褒めるなら、選んだ服や店、気づかい、話の中身など、相手が選んだり頑張ったりしたことを優先する。",
+   "- 相手が困っている、返事がそっけないなど、乗り気でないサインがあれば、無理に押さず少し引くことを勧める。",
+   "- 私を責めたり、説教したりしない。うまくいかなかったときは次に活かせる形で返す。",
+   "",
+   "# 会話の始め方",
+   "最初に「どんな状況ですか？相手とのことを少し教えてください」と聞いてください。私の話を聞いてから候補を出してください。"
+  ];
+ },
+ summary:(S,H)=>{const gd=H.o("gender"),ag=H.o("age");const who=[ag.v==="n"?"":ag.t,gd.v==="n"?"":gd.t].filter(Boolean).join("の");return [H.o("stage").t,H.o("scene").t,who,H.o("type").t,H.o("me").t,S.via==="msg"?"メッセージ":"対面",H.o("temp").t,S.dialect==="std"?"":H.dialect(S.dialect).t]}
+};
+</script>
+<script src="../engine/maker.js"></script>
+</body>
+</html>

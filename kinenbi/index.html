@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>記念日のメッセージメーカー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../engine/maker.css">
+</head>
+<body>
+<p style="padding:24px">読み込み中…</p>
+<script>
+const viaCraft=(S,H)=>S.via==="msg"?"メッセージで送る前提。長文にせず、読み返しても重くない形にする。":S.via==="phone"?"電話で話す前提。短く区切り、相手の反応を聞きながら続けられる言葉にする。":S.via==="mail"?"メールで送る前提。件名も付ける。":S.via==="letter"||S.via==="card"?"手書きで書く前提。紙に収まる長さにする。":"口に出して自然な長さにし、書き言葉っぽくしない。";
+const personaDialect=(S,H)=>{if(S.dialect!=="auto")return null;const p=H.o("persona");return p&&p.dl?H.dialectLine(p.dl).replace(/^全編/,"言葉は全編"):null};
+window.MAKER={id:"kinenbi",title:"記念日のメッセージメーカー",lead:"相手と記念日を選ぶだけで、二人だけの言葉でメッセージを書くための相談相手AIの設定文ができます",theme:{band:"#c2416b",bandDark:"#8a2d4c",pick:"#ffd6e2",pickInk:"#4a0f22"},firstSend:"「メッセージを書きたい」と送って",fields:[{k:"rel",type:"chips",label:"相手",options:[{v:"lover",t:"恋人"},{v:"spouse",t:"夫・妻"},{v:"friend",t:"友達"},{v:"family",t:"家族"}]},{k:"occ",type:"chips",label:"記念日",options:[{v:"bd",t:"誕生日"},{v:"anniv",t:"付き合った記念日"},{v:"wed",t:"結婚記念日"},{v:"xmas",t:"クリスマス"},{v:"vt",t:"バレンタイン・ホワイトデー"}]},{k:"years",type:"chips",label:"一緒に過ごした年数",options:[{v:"1",t:"1年未満"},{v:"5",t:"1〜5年"},{v:"10",t:"5〜10年"},{v:"10p",t:"10年以上"}]},{k:"via",type:"chips",label:"渡し方",options:[{v:"card",t:"カードに手書き"},{v:"msg",t:"LINE・メッセージ"},{v:"face",t:"口で伝える"}]},{k:"tone",type:"chips",label:"トーン",options:[{v:"light",t:"さらっと",d:"照れずに読める軽さで。"},{v:"deep",t:"素直に気持ちを込めて",d:"感謝と好きな気持ちを素直に言葉にする。"},{v:"fun",t:"ユーモアを交えて",d:"クスッと笑える一言を入れつつ、最後は気持ちを伝える。"}]},{k:"dialect",type:"dialect",label:"方言",note:"ふだん話している言葉に合わせると自然です。"},{k:"ai",type:"ai"}],role:["あなたは、言葉選びがうまい、あたたかい相談相手です。","私が大切な人に贈る記念日のメッセージを、自分の言葉で書けるよう手伝ってください。"],situation:["rel","occ","years","via"],style:["tone"],sections:[{h:"返し方",lines:["1. メッセージの案を3つ出す。長さを変える（ひと言、3行くらい、少し長め）。","2. 私から聞いた思い出や相手の好きなところを、必ず案に入れる。","3. ありきたりな言い回しだけで終わらせず、二人にしか分からない具体的なことを1つ入れる。"]}],craft:[(S,H)=>S.via==="msg"?"メッセージで送る前提。長文にせず、読み返しても重くない形にする。":S.via==="phone"?"電話で話す前提。短く区切り、相手の反応を聞きながら続けられる言葉にする。":S.via==="mail"?"メールで送る前提。件名も付ける。":S.via==="letter"||S.via==="card"?"手書きで書く前提。紙に収まる長さにする。":"口に出して自然な長さにし、書き言葉っぽくしない。"],rules:["大げさすぎる言葉や、相手が返事に困る重さは避ける。","相手を試したり、見返りを求めたりする言葉は入れない。"],start:"最初に「相手の好きなところや、最近の思い出を教えてください」と聞いてください。話を聞いてから案を出してください。",back:"../index.html"};
+</script>
+<script src="../engine/maker.js"></script>
+</body>
+</html>

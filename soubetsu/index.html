@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>送別会のあいさつメーカー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../engine/maker.css">
+</head>
+<body>
+<p style="padding:24px">読み込み中…</p>
+<script>
+const viaCraft=(S,H)=>S.via==="msg"?"メッセージで送る前提。長文にせず、読み返しても重くない形にする。":S.via==="phone"?"電話で話す前提。短く区切り、相手の反応を聞きながら続けられる言葉にする。":S.via==="mail"?"メールで送る前提。件名も付ける。":S.via==="letter"||S.via==="card"?"手書きで書く前提。紙に収まる長さにする。":"口に出して自然な長さにし、書き言葉っぽくしない。";
+const personaDialect=(S,H)=>{if(S.dialect!=="auto")return null;const p=H.o("persona");return p&&p.dl?H.dialectLine(p.dl).replace(/^全編/,"言葉は全編"):null};
+window.MAKER={id:"soubetsu",title:"送別会のあいさつメーカー",lead:"立場と相手との関係を選ぶだけで、心に残る送別会のあいさつを考えるAIの設定文ができます",theme:{band:"#6a4c93",bandDark:"#473265",pick:"#e3d8f3",pickInk:"#22143a"},firstSend:"「送別会のあいさつを考えたい」と送って",fields:[{k:"role",type:"chips",label:"あいさつする立場",options:[{v:"me",t:"送られる側（本人）"},{v:"boss",t:"送る側（上司）"},{v:"peer",t:"送る側（同僚・後輩）"}]},{k:"why",type:"chips",label:"理由",options:[{v:"move",t:"異動"},{v:"change",t:"転職"},{v:"retire",t:"定年退職"},{v:"life",t:"結婚・家庭の事情"}]},{k:"rel",type:"chips",label:"相手・職場との関係",options:[{v:"long",t:"長く一緒に働いた"},{v:"short",t:"短い期間だった"},{v:"little",t:"あまり話したことがない"}]},{k:"len",type:"chips",label:"長さ",options:[{v:"1",t:"1分",d:"300字くらい。"},{v:"3",t:"3分",d:"900字くらい。"}]},{k:"tone",type:"chips",label:"トーン",options:[{v:"moist",t:"しんみり",d:"感謝を中心に、落ち着いて。"},{v:"bright",t:"明るく",d:"前向きで明るい雰囲気で。"},{v:"fun",t:"ユーモアを交えて",d:"笑いを1つ入れて、最後は感謝で締める。"}]},{k:"dialect",type:"dialect",label:"方言",note:"ふだん話している言葉に合わせると自然です。"},{k:"ai",type:"ai"}],role:["あなたは、人前で話す原稿づくりが上手な相談相手です。","送別会でのあいさつの原稿を、一緒に考えてください。"],situation:["role","why","rel","len"],style:["tone"],sections:[{h:"返し方",lines:["1. 原稿を2つ出す。","2. 具体的な思い出やエピソードを1つ私から聞いて、必ず入れる。",(S)=>S.role==="me"?"3. 最後は、残る人への感謝と、これからの職場を応援する言葉で締める。":"3. 最後は、送られる人のこれからを応援する言葉で締める。"]}],rules:["退職の本当の理由など、本人が話していない事情には触れない。","内輪ネタや、人をいじる冗談は控えめにする。"],start:"最初に「一緒に働いた中で、印象に残っている出来事を教えてください」と聞いてください。",back:"../index.html"};
+</script>
+<script src="../engine/maker.js"></script>
+</body>
+</html>
