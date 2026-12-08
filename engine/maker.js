@@ -22,7 +22,7 @@ DIALECTS.forEach(([,a])=>a.forEach(d=>DL[d.v]=d));
 const CREDIT={
  name:"石野 なかにぃ",
  year:"2026",
- series:"ことばメーカー シリーズ",
+ series:"えらぶだけプロンプトメーカー（シーン別）",
  links:[{t:"note",u:"https://note.com/loyal_walrus4478"},{t:"X",u:"https://x.com/boo_bros"}],
  terms:[
   "個人・お仕事を問わず、自由にお使いいただけます（会社の朝礼や研修、業務での利用も可）。",
